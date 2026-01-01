@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Big Bang & Earth Evolution | ASTRO ODYSSEY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- BOOTSTRAP 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- BOOTSTRAP ICONS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= THEME VARIABLES ================= */
+:root {
+    --neon-blue: #00cfff;
+    --dark-bg: #050714;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+html, body {
+    font-family: 'Rajdhani', sans-serif;
+    background-color: #000; 
+    color: #fff;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    position: relative;
+    scroll-behavior: smooth;
+}
+h1, h2, h3, h4, h5, h6, .navbar-brand, .section-title {
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 5px; }
+
+/* ================= STAR ANIMATION ================= */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    background-repeat: repeat;
+    animation: starsAnimation 150s linear infinite; 
+    opacity: 0.6; 
+    z-index: -1;
+    pointer-events: none;
+}
+@keyframes starsAnimation {
+    from { background-position: 0 0; }
+    to { background-position: 10000px 5000px; }
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background: rgba(5, 7, 20, 0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 207, 255, 0.2);
+    padding: 15px 0;
+}
+.navbar-brand img { height: 40px; margin-right: 10px; }
+.nav-link {
+    color: #ccc !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--neon-blue) !important;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+.navbar-toggler {
+    border: 2px solid rgba(255, 255, 255, 0.5) !important; 
+    outline: none;
+    box-shadow: none !important;
+}
+.navbar-toggler-icon {
+    filter: invert(1); 
+}
+
+/* ================= GLASS CARDS (NORMAL SHADOW) ================= */
+.glass-card {
+    background: var(--glass);
+    border: 1px solid rgba(0, 207, 255, 0.4) !important; 
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    transition: 0.4s;
+    height: 100%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Normal dark shadow */
+    padding: 25px;
+    overflow: hidden;
+}
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(0, 207, 255, 0.2); /* Neon glow on hover */
+    border-color: var(--neon-blue) !important;
+}
+/* ADDED: Ensure card headings use neon color */
+.glass-card h3 {
+    color: var(--neon-blue);
+    margin-bottom: 15px;
+}
+
+/* IMAGES */
+.evo-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: 0.4s ease-in-out;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.1));
+}
+.evo-img:hover {
+    transform: scale(1.05); 
+    filter: drop-shadow(0 0 20px var(--neon-blue));
+}
+
+/* SECTIONS - REDUCED VERTICAL GAPS HERE */
+section {
+    padding: 40px 0; /* Reduced from 60px */
+    margin-bottom: 40px; /* Reduced from 60px to decrease space between sections */
+}
+.section-title {
+    color: var(--neon-blue);
+    margin-bottom: 30px; /* Reduced from 50px to decrease space below title */
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 2.2rem;
+}
+.hero h1 {
+    font-size: 3rem;
+    color: var(--neon-blue);
+    text-shadow: 0 0 20px rgba(0, 207, 255, 0.5);
+    margin-top: 80px;
+}
+
+/* SCROLL FADE-IN ANIMATION */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BUTTONS */
+.btn-neon {
+    background: var(--neon-blue);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+.btn-neon:hover {
+    background: #fff;
+    box-shadow: 0 0 20px var(--neon-blue);
+    transform: scale(1.05);
+}
+
+/* MODAL */
+.modal-content {
+    background: #0a0e17;
+    color: #fff;
+    border: 1px solid var(--neon-blue);
+}
+.modal-header {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.modal-img-box {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 207, 255, 0.3);
+}
+.btn-close { filter: invert(1); }
+
+/* ================= FOOTER (MASTER STYLE) ================= */
+.astro-footer {
+    background: #02030a;
+    border-top: 1px solid rgba(0,207,255,0.3);
+    padding: 70px 0 20px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.footer-brand img {
+  height: 45px;
+  filter: invert(1) drop-shadow(0 0 6px #00cfff);
+}
+.footer-brand h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+  margin: 0;
+}
+.footer-brand span {
+  color: var(--neon-blue);
+}
+.footer-text {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.footer-social {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+.footer-social a {
+  color: var(--neon-blue);
+  font-size: 24px;
+  transition: 0.3s;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.footer-social a:hover {
+  color: #fff;
+  transform: translateY(-3px);
+  text-shadow: 0 0 15px var(--neon-blue);
+}
+.footer-title {
+  color: var(--neon-blue);
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-family: 'Orbitron', sans-serif;
+}
+.astro-footer a {
+  display: block;
+  color: #888;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: 0.3s;
+}
+.astro-footer a:not(.footer-social a):hover {
+  color: var(--neon-blue);
+  padding-left: 5px;
+}
+.footer-search {
+  display: flex;
+  gap: 8px;
+}
+.footer-search input {
+  flex: 1;
+  padding: 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  border-radius: 8px;
+}
+.footer-search button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--neon-blue);
+  color: #000;
+  font-weight: bold;
+}
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #777;
+  font-size: 14px;
+}
+
+/* ================= RESPONSIVE FIXES (CENTERING) ================= */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        text-align: center;
+        background: rgba(0,0,0,0.95);
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 10px;
+        border: 1px solid rgba(0, 207, 255, 0.2);
+    }
+    .nav-item { margin-bottom: 10px; }
+    body { text-align: center; }
+    .glass-card { margin-bottom: 30px; }
+    .hero h1 { font-size: 2rem; }
+    .section-title { font-size: 1.8rem; }
+    
+    .footer-brand { justify-content: center; }
+    .footer-social { justify-content: center; }
+    .footer-search { justify-content: center; }
+    .astro-footer a { display: inline-block; margin: 0 10px; } 
+    .footer-title { margin-top: 30px; }
+    
+    /* Ensure images don't get too wide */
+    .evo-img { height: 200px; }
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="https://cdn-icons-png.flaticon.com/512/3212/3212567.png" style="filter: invert(1) drop-shadow(0 0 5px #00cfff);" alt="Logo">
+        <span>ASTRO <span style="color:var(--neon-blue)">ODYSSEY</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="planet.html">Planets</a></li>
+        <li class="nav-item"><a class="nav-link" href="comet.html">Comets</a></li>
+        <li class="nav-item"><a class="nav-link active" href="bigbang.html">Big Bang</a></li>
+        <li class="nav-item"><a class="nav-link" href="constellation.html">Constellation</a></li>
+        <li class="nav-item"><a class="nav-link" href="Discoveries.html">Discoveries</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <h1 class="mb-4">Big Bang & Earth Evolution</h1>
+                <p class="lead text-light">
+                    Explore the origin of the universe and understand how Earth was formed through powerful scientific theories and discoveries.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BIG BANG THEORY -->
+<section>
+    <div class="container">
+        <h2 class="section-title">What is Big Bang Theory?</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card glass-card fade-in-section">
+                    <!-- Removed text-info class, handled by .glass-card h3 in CSS -->
+                    <h3>Universe Origin</h3> 
+                    <p>The universe started as a hot, dense point around 13.8 billion years ago.</p>
+                    <button class="btn btn-neon btn-sm" data-bs-toggle="modal" data-bs-target="#modal1">Read More</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card glass-card fade-in-section">
+                    <!-- Removed text-info class, handled by .glass-card h3 in CSS -->
+                    <h3>Expansion</h3>
+                    <p>Space began expanding after Big Bang, forming galaxies and stars.</p>
+                    <button class="btn btn-neon btn-sm" data-bs-toggle="modal" data-bs-target="#modal2">Read More</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card glass-card fade-in-section">
+                    <!-- Removed text-info class, handled by .glass-card h3 in CSS -->
+                    <h3>Evidence</h3>
+                    <p>Cosmic Microwave Background and redshift confirm universe is expanding.</p>
+                    <button class="btn btn-neon btn-sm" data-bs-toggle="modal" data-bs-target="#modal3">Read More</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EARTH FORMATION -->
+<section>
+    <div class="container">
+        <h2 class="section-title">How Was Earth Formed?</h2>
+        
+        <!-- Step 1 - Used mb-4 for reduced gap -->
+        <div class="row g-4 align-items-center mb-4 fade-in-section">
+            <div class="col-md-6">
+                <img src="https://www.mozaweb.com/en/mozaik3D/FOL/altalanos/fold_hold_kialakulasa/preview/Hold.jpg" alt="Earth Formation" class="evo-img">
+            </div>
+            <div class="col-md-6">
+                <div class="card glass-card">
+                    <!-- Removed text-info class -->
+                    <h3>Solar Nebula & Accretion</h3>
+                    <p>Earth formed from a cloud of gas and dust leftover from the Sun's formation. Small particles collided and stuck together forming planetesimals and eventually proto-Earth.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 - Used mb-4 for reduced gap -->
+        <div class="row g-4 align-items-center mb-4 fade-in-section">
+            <div class="col-md-6 order-md-1 order-2">
+                <div class="card glass-card">
+                    <!-- Removed text-info class -->
+                    <h3>Molten Earth & Atmosphere</h3>
+                    <p>Early Earth was extremely hot and molten due to impacts and radioactive decay. Volcanic activity released gases forming Earth's first atmosphere.</p>
+                </div>
+            </div>
+            <div class="col-md-6 order-md-2 order-1">
+                <img src="https://www.universetoday.com/article_images/Moltenplanet785.jpg" alt="Molten Earth" class="evo-img">
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="row g-4 align-items-center fade-in-section">
+            <div class="col-md-6">
+                <img src="https://www.thoughtco.com/thmb/bhZieug5y5P9FeWnK1-sYGozXvA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/reef-scene-547695899-59bb2f140d327a0011ad7323.jpg" alt="Oceans and Life" class="evo-img">
+            </div>
+            <div class="col-md-6">
+                <div class="card glass-card">
+                    <!-- Removed text-info class -->
+                    <h3>Oceans & Life Begins</h3>
+                    <p>Cooling of Earth allowed water vapor to condense into oceans, creating conditions for life. Simple organisms eventually appeared and evolved over billions of years.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COSMIC DISCOVERIES -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Cosmic Discoveries</h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card glass-card fade-in-section">
+                    <!-- Removed redundant evo-img-box wrapper -->
+                    <img src="https://img.freepik.com/premium-photo/abstract-cosmic-background-with-blue-nebula-stars_14117-775713.jpg" alt="Hubble Telescope" class="evo-img">
+                    <!-- Removed text-info class -->
+                    <h3>Hubble Telescope</h3>
+                    <p>The Hubble Space Telescope has captured images of distant galaxies, nebulae, and cosmic phenomena, expanding our understanding of universe.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card glass-card fade-in-section">
+                    <!-- Removed redundant evo-img-box wrapper -->
+                    <img src="https://www.shutterstock.com/image-photo/starry-sky-colorful-nebulae-cosmic-600nw-2489221923.jpg" alt="Cosmic Background" class="evo-img">
+                    <!-- Removed text-info class -->
+                    <h3>Cosmic Background Radiation</h3>
+                    <p>Cosmic Microwave Background radiation is afterglow of the Big Bang, providing strong evidence of the universe's origin and expansion.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EARLY LIFE EVOLUTION -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Early Life Evolution</h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card glass-card fade-in-section">
+                    <!-- Removed redundant evo-img-box wrapper -->
+                    <img src="https://media.istockphoto.com/id/1811232995/photo/close-up-of-parasitic-protozoans-a-single-celled-eukaryotes-flowing-in-liquid-3d-illustration.jpg?s=612x612&w=0&k=20&c=a3yQuhWYjTiM1OEYIzDzeC7ysryoIuwh-N6hMub0nQo=" alt="Single-cell Life" class="evo-img">
+                    <!-- Removed text-info class -->
+                    <h3>Single-cell Life</h3>
+                    <p>Single-cell organisms were Earth's first life forms. They evolved in oceans billions of years ago and set the stage for complex life.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card glass-card fade-in-section">
+                    <!-- Removed redundant evo-img-box wrapper -->
+                    <img src="https://www.shutterstock.com/image-illustration/creatures-cambrian-period-underwater-scene-600nw-1376938808.jpg" alt="Cambrian Explosion" class="evo-img">
+                    <!-- Removed text-info class -->
+                    <h3>Cambrian Explosion</h3>
+                    <p>The Cambrian Explosion was a period when most major animal phyla appeared in the fossil record, marking rapid diversification of life on Earth.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MODALS ===== -->
+
+<!-- MODAL 1 -->
+<div class="modal fade" id="modal1" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">The Universe Origin</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-2 mb-3">
+            <div class="col-6"><img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=800&auto=format&fit=crop" class="img-fluid modal-img-box" alt="Big Bang"></div>
+            <div class="col-6"><img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?q=80&w=800&auto=format&fit=crop" class="img-fluid modal-img-box" alt="First Stars"></div>
+        </div>
+        <p>The universe started as a hot, dense point roughly 13.8 billion years ago. This point, known as a singularity, contained all the matter and energy of the current universe.</p>
+        <p>In a fraction of a second, it began to expand rapidly, a process known as cosmic inflation. This event created space itself.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2 -->
+<div class="modal fade" id="modal2" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cosmic Expansion</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3 mb-4">
+            <div class="col-md-6"><img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?q=80&w=800&auto=format&fit=crop" class="img-fluid modal-img-box" alt="Nebula"></div>
+            <div class="col-md-6"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=800&auto=format&fit=crop" class="img-fluid modal-img-box" alt="Galaxy"></div>
+        </div>
+        <p>Space began expanding after the Big Bang, and it is still expanding today. This doesn't mean galaxies are moving away from a central point in space; rather, the space between galaxies is stretching.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3 -->
+<div class="modal fade" id="modal3" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Scientific Evidence (CMB)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-2 mb-3">
+            <div class="col-6"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop" class="img-fluid modal-img-box" alt="Map"></div>
+            <div class="col-6"><img src="https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=800&auto=format&fit=crop" class="img-fluid modal-img-box" alt="Lens"></div>
+        </div>
+        <p>The strongest evidence for the Big Bang is the Cosmic Microwave Background (CMB) radiation. This is the thermal radiation left over from the Big Bang.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="astro-footer">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <img src="https://cdn-icons-png.flaticon.com/512/3212/3212567.png" alt="Logo">
+          <h3>ASTRO <span>ODYSSEY</span></h3>
+        </div>
+        <p class="footer-text">Exploring the universe using real NASA data, 3D visuals and interactive cosmic tools.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/NASA" target="_blank"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/nasa/" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://twitter.com/NASA" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.youtube.com/nasa" target="_blank"><i class="bi bi-youtube"></i></a>
+          <a href="https://www.linkedin.com/company/nasa/" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h5 class="footer-title">Explore</h5>
+        <a href="index.html">Home</a>
+        <a href="planet.html">Planets</a>
+        <a href="comet.html">Comets</a>
+        <a href="bigbang.html">Big Bang</a>
+        <a href="Discoveries.html">Discoveries</a>
+        <a href="constellation.html">Constellation</a>
+      </div>
+      <div class="col-lg-3 col-6">
+        <h5 class="footer-title">Community</h5>
+        <a href="https://www.nasa.gov" target="_blank">NASA</a>
+        <a href="https://www.esa.int" target="_blank">ESA</a>
+      </div>
+      <div class="col-lg-3">
+        <h5 class="footer-title">Search Cosmos</h5>
+        <form action="https://www.google.com/search" method="get" target="_blank" class="footer-search">
+          <input type="text" name="q" placeholder="Search on Google...">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Astronomy Universe PRO • Designed for Space Lovers 
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Scroll Fade-in JS -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const faders = document.querySelectorAll(".fade-in-section");
+    const appearOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+});
+</script>
+</body>
+</html>

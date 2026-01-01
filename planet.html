@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Odyssey | Solar System Explorer</title>
+
+<!-- BOOTSTRAP 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- BOOTSTRAP ICONS CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= CUSTOM THEME STYLES (Copied from Home Page) ================= */
+:root {
+    --neon-blue: #00cfff;
+    --dark-bg: #050714;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+html, body {
+    font-family: 'Rajdhani', sans-serif;
+    background-color: #000; 
+    color: white;
+    overflow-x: hidden; 
+    overscroll-behavior: none;
+    position: relative;
+    scroll-behavior: smooth;
+}
+h1, h2, h3, h4, .navbar-brand {
+    font-family: 'Orbitron', sans-serif;
+}
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 5px; }
+
+/* ================= STARS BACKGROUND (UPDATED TO OLD CODE) ================= */
+/* Yeh animation purane code wali exact same hai */
+.stars {
+  position: fixed;
+  inset: 0;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  animation: stars 180s linear infinite;
+  z-index: -1;
+  opacity: 0.6;
+}
+@keyframes stars {
+  to { background-position: 12000px 8000px; }
+}
+
+/* ================= NAVBAR (Mobile Centered) ================= */
+.navbar {
+    background: rgba(5, 7, 20, 0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 207, 255, 0.2);
+    padding: 15px 0;
+}
+.navbar-brand img { height: 40px; margin-right: 10px; }
+.nav-link {
+    color: #ccc !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--neon-blue) !important;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* HAMBURGER MENU */
+.navbar-toggler {
+    border: 2px solid rgba(255, 255, 255, 0.5) !important; 
+    outline: none;
+    box-shadow: none !important;
+}
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ================= CARDS & SECTIONS ================= */
+section {
+    padding: 60px 0; 
+    position: relative;
+}
+
+/* GLASS CARD STYLE */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 207, 255, 0.4) !important; 
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    transition: 0.4s;
+    height: 100%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    padding: 20px; 
+    margin-bottom: 30px;
+}
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(0, 207, 255, 0.2);
+    border-color: var(--neon-blue) !important;
+}
+
+/* IMAGES & HOVER FIX */
+.planet-img img {
+    width: 100%;
+    height: 250px; 
+    object-fit: contain;
+    margin-bottom: 15px;
+    transition: 0.4s ease-in-out;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.1));
+}
+
+.planet-img img:hover {
+    transform: scale(1.05); 
+    filter: drop-shadow(0 0 25px var(--neon-blue)); 
+}
+
+/* TEXT STYLES */
+.section-title {
+    color: var(--neon-blue);
+    margin-bottom: 40px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 2.2rem;
+}
+.subtitle {
+    color: #888;
+    font-size: 1rem;
+    font-family: 'Rajdhani', sans-serif;
+    text-transform: none;
+}
+
+.info p {
+    font-size: 1.1rem; 
+    line-height: 1.6;
+    margin-bottom: 10px;
+    background: rgba(0,0,0,0.2); 
+    padding: 5px 10px;
+    border-radius: 5px;
+    border-left: 2px solid rgba(0,207,255,0.3);
+}
+.label { color: var(--neon-blue); font-weight: 700; margin-right: 5px; }
+
+/* PAGE HEADER */
+.page-heading {
+    color: var(--neon-blue);
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(0, 207, 255, 0.5);
+}
+.page-subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 60px;
+}
+
+/* ===== FOOTER STYLES (Same as Home) ===== */
+.astro-footer {
+  background: #02030a;
+  border-top: 1px solid rgba(0,207,255,0.3);
+  padding: 70px 0 20px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.footer-brand img {
+  height: 45px;
+  filter: invert(1) drop-shadow(0 0 6px #00cfff);
+}
+.footer-brand h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+  margin: 0;
+}
+.footer-brand span {
+  color: var(--neon-blue);
+}
+.footer-text {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* SOCIAL ICONS */
+.footer-social {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+.footer-social a {
+  color: var(--neon-blue);
+  font-size: 24px;
+  transition: 0.3s;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-block;
+}
+.footer-social a:hover {
+  color: #fff;
+  transform: translateY(-3px);
+  text-shadow: 0 0 15px var(--neon-blue);
+}
+
+/* LINKS */
+.footer-title {
+  color: var(--neon-blue);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+.astro-footer a {
+  display: block;
+  color: #888;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: 0.3s;
+}
+.astro-footer a:not(.footer-social a):hover {
+  color: var(--neon-blue);
+  padding-left: 5px;
+}
+
+/* SEARCH */
+.footer-search {
+  display: flex;
+  gap: 8px;
+}
+.footer-search input {
+  flex: 1;
+  padding: 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  border-radius: 8px;
+}
+.footer-search button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--neon-blue);
+  color: #000;
+  font-weight: bold;
+}
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #777;
+  font-size: 14px;
+}
+
+/* ================= RESPONSIVE FIXES (CENTERING & GAPS) ================= */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        text-align: center;
+        background: rgba(0,0,0,0.95);
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 10px;
+        border: 1px solid rgba(0, 207, 255, 0.2);
+    }
+    .nav-item { margin-bottom: 10px; }
+    
+    body { text-align: center; }
+    
+    section { padding: 40px 0; } 
+    .planet-img img { height: 200px; margin: 0 auto; }
+    .info p { text-align: center; border-left: none; border-bottom: 1px solid rgba(0,207,255,0.2); }
+    
+    .footer-brand { justify-content: center; }
+    .footer-social { justify-content: center; }
+    .footer-search { justify-content: center; }
+    .astro-footer a { display: inline-block; margin: 0 10px; } 
+    .footer-title { margin-top: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND STARS ANIMATION -->
+<div class="stars"></div>
+
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="https://cdn-icons-png.flaticon.com/512/3212/3212567.png" style="filter: invert(1) drop-shadow(0 0 5px #00cfff);" alt="Logo">
+        <span>ASTRO <span style="color:var(--neon-blue)">ODYSSEY</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="planet.html">Planets</a></li>
+        <li class="nav-item"><a class="nav-link" href="comet.html">Comets</a></li>
+        <li class="nav-item"><a class="nav-link" href="bigbang.html">Big Bang</a></li>
+        <li class="nav-item"><a class="nav-link" href="constellation.html">Constellation</a></li>
+        <li class="nav-item"><a class="nav-link" href="Discoveries.html">Discoveries</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO HEADER -->
+<div class="container">
+    <h1 class="display-3 fw-bold page-heading">COSMIC ODYSSEY</h1>
+    <p class="lead page-subtitle">Explore the Solar System, Moons, Asteroids & Comets</p>
+</div>
+
+<!-- SUN + MOON SECTION -->
+<section>
+    <div class="container">
+        <div class="row g-4">
+            <!-- Sun -->
+            <div class="col-lg-6">
+                <div class="card glass-card">
+                    <h2 class="section-title mt-2">Sun <span class="subtitle">Stellar Heart</span></h2>
+                    <div class="planet-img">
+                        <img src="https://static.vecteezy.com/system/resources/thumbnails/051/868/280/small/the-sun-with-a-transparent-background-png.png" alt="Sun Image">
+                    </div>
+                    <div class="info">
+                        <p><span class="label">Type:</span> G-Type Main Sequence Star</p>
+                        <p><span class="label">Diameter:</span> 1.39 million km</p>
+                        <p><span class="label">Surface Temp:</span> ~5,500°C</p>
+                        <p><span class="label">Fact:</span> Contains 99.8% of solar system mass</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Moon -->
+            <div class="col-lg-6">
+                <div class="card glass-card">
+                    <h2 class="section-title mt-2">Moon <span class="subtitle">Earth's Companion</span></h2>
+                    <div class="planet-img">
+                        <img src="https://cdn.pixabay.com/photo/2016/04/02/19/40/moon-1303512_1280.png" alt="Moon Image">
+                    </div>
+                    <div class="info">
+                        <p><span class="label">Diameter:</span> 3,474 km</p>
+                        <p><span class="label">Distance:</span> 384,400 km</p>
+                        <p><span class="label">Surface:</span> Rocky, cratered</p>
+                        <p><span class="label">Fact:</span> Influences tides on Earth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MERCURY -->
+<section>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card glass-card">
+                    <h2 class="section-title">Mercury <span class="subtitle">Swift Messenger</span></h2>
+                    <div class="row align-items-center">
+                        <div class="col-md-6 planet-img">
+                            <img src="https://solarsystem.nasa.gov/system/feature_items/images/18_mercury_new.png" alt="Mercury Image">
+                        </div>
+                        <div class="col-md-6 info">
+                            <p><span class="label">Diameter:</span> 4,879 km</p>
+                            <p><span class="label">Atmosphere:</span> Very thin exosphere</p>
+                            <p><span class="label">Distance from Sun:</span> 57.9 million km</p>
+                            <p><span class="label">Fact:</span> Extreme temperature variations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VENUS -->
+<section>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card glass-card">
+                    <h2 class="section-title">Venus <span class="subtitle">Veiled Furnace</span></h2>
+                    <div class="row align-items-center">
+                        <div class="col-md-6 planet-img">
+                            <img src="https://png.pngtree.com/png-vector/20240718/ourmid/pngtree-beautiful-venus-planet-on-transparent-png-image_13144099.png" alt="Venus Image">
+                        </div>
+                        <div class="col-md-6 info">
+                            <p><span class="label">Diameter:</span> 12,104 km</p>
+                            <p><span class="label">Atmosphere:</span> CO₂ & Sulfuric Clouds</p>
+                            <p><span class="label">Distance from Sun:</span> 108 million km</p>
+                            <p><span class="label">Fact:</span> Retrograde rotation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EARTH -->
+<section>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card glass-card">
+                    <h2 class="section-title">Earth <span class="subtitle">Living Blue World</span></h2>
+                    <div class="row align-items-center">
+                        <div class="col-md-6 planet-img">
+                            <img src="https://solarsystem.nasa.gov/system/feature_items/images/17_earth.png" alt="Earth Image">
+                        </div>
+                        <div class="col-md-6 info">
+                            <p><span class="label">Diameter:</span> 12,742 km</p>
+                            <p><span class="label">Atmosphere:</span> Nitrogen & Oxygen</p>
+                            <p><span class="label">Distance from Sun:</span> 149.6 million km</p>
+                            <p><span class="label">Fact:</span> Only known life-supporting planet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MARS -->
+<section>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card glass-card">
+                    <h2 class="section-title">Mars <span class="subtitle">Red Frontier</span></h2>
+                    <div class="row align-items-center">
+                        <div class="col-md-6 planet-img">
+                            <img src="https://solarsystem.nasa.gov/system/feature_items/images/19_mars.png" alt="Mars Image">
+                        </div>
+                        <div class="col-md-6 info">
+                            <p><span class="label">Diameter:</span> 6,779 km</p>
+                            <p><span class="label">Atmosphere:</span> Carbon Dioxide</p>
+                            <p><span class="label">Distance from Sun:</span> 227.9 million km</p>
+                            <p><span class="label">Moons:</span> Phobos & Deimos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JUPITER -->
+<section>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card glass-card">
+                    <h2 class="section-title">Jupiter <span class="subtitle">Colossal Storm King</span></h2>
+                    <div class="row align-items-center">
+                        <div class="col-md-6 planet-img">
+                            <img src="https://png.pngtree.com/png-vector/20250717/ourmid/pngtree-jupiter-planet-photorealistic-milky-way-stars-shining-bright-png-image_16756730.png" alt="Jupiter Image">
+                        </div>
+                        <div class="col-md-6 info">
+                            <p><span class="label">Diameter:</span> 139,820 km</p>
+                            <p><span class="label">Atmosphere:</span> Hydrogen & Helium</p>
+                            <p><span class="label">Distance from Sun:</span> 778 million km</p>
+                            <p><span class="label">Fact:</span> Great Red Spot storm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SATURN -->
+<section>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card glass-card">
+                    <h2 class="section-title">Saturn <span class="subtitle">Ringed Timekeeper</span></h2>
+                    <div class="row align-items-center">
+                        <div class="col-md-6 planet-img">
+                            <img src="https://solarsystem.nasa.gov/system/feature_items/images/28_saturn.png" alt="Saturn Image">
+                        </div>
+                        <div class="col-md-6 info">
+                            <p><span class="label">Diameter:</span> 116,460 km</p>
+                            <p><span class="label">Atmosphere:</span> Hydrogen & Helium</p>
+                            <p><span class="label">Distance from Sun:</span> 1.43 billion km</p>
+                            <p><span class="label">Fact:</span> Extensive ring system</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- URANUS -->
+<section>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card glass-card">
+                    <h2 class="section-title">Uranus <span class="subtitle">Tilted Ice Giant</span></h2>
+                    <div class="row align-items-center">
+                        <div class="col-md-6 planet-img">
+                            <img src="https://solarsystem.nasa.gov/system/feature_items/images/29_uranus.png" alt="Uranus Image">
+                        </div>
+                        <div class="col-md-6 info">
+                            <p><span class="label">Diameter:</span> 50,724 km</p>
+                            <p><span class="label">Atmosphere:</span> Hydrogen, Helium, Methane</p>
+                            <p><span class="label">Distance from Sun:</span> 2.9 billion km</p>
+                            <p><span class="label">Fact:</span> Rolls on its side</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEPTUNE -->
+<section>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card glass-card">
+                    <h2 class="section-title">Neptune <span class="subtitle">Distant Blue Voyager</span></h2>
+                    <div class="row align-items-center">
+                        <div class="col-md-6 planet-img">
+                            <img src="https://solarsystem.nasa.gov/system/feature_items/images/30_neptune.png" alt="Neptune Image">
+                        </div>
+                        <div class="col-md-6 info">
+                            <p><span class="label">Diameter:</span> 49,244 km</p>
+                            <p><span class="label">Atmosphere:</span> Hydrogen, Helium, Methane</p>
+                            <p><span class="label">Distance from Sun:</span> 4.5 billion km</p>
+                            <p><span class="label">Fact:</span> Extremely fast winds</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ASTEROIDS -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Asteroids <span class="subtitle">Rocky Wanderers</span></h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card glass-card">
+                    <div class="planet-img">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/76/Ceres_-_RC3_-_Haulani_Crater_%2822381131691%29_%28cropped%29.jpg" alt="Ceres Asteroid">
+                    </div>
+                    <p><span class="label">Ceres:</span> Diameter 940 km, Discovery: 1801</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card glass-card">
+                    <div class="planet-img">
+                        <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/07/4_vesta_main.jpg" alt="Vesta Asteroid">
+                    </div>
+                    <p><span class="label">Vesta:</span> Diameter 525 km, Discovery: 1807</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card glass-card">
+                    <div class="planet-img">
+                        <img src="https://images.squarespace-cdn.com/content/v1/5e5d8376408f684dab86ae23/2870d6ce-64f5-4a70-a772-928a3610621f/608_asteroid.jpg" alt="Pallas Asteroid">
+                    </div>
+                    <p><span class="label">Pallas:</span> Diameter 512 km, Discovery: 1802</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMETS -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Comets <span class="subtitle">Icy Messengers</span></h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card glass-card">
+                    <div class="planet-img">
+                        <img src="https://cdn.mos.cms.futurecdn.net/zzCKzkAndgXbTKNoKCUqu9-544-80.jpg" alt="Halley Comet">
+                    </div>
+                    <p><span class="label">Halley's Comet:</span> Period 76 years, Famous 1986 approach</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card glass-card">
+                    <div class="planet-img">
+                        <img src="https://images.saymedia-content.com/.image/ar_4:3%2Cc_fill%2Ccs_srgb%2Cfl_progressive%2Cq_auto:eco%2Cw_1200/MTc2MjQ1MTcyNDI5Mzk5OTQz/hale-bopp-comet.jpg" alt="Hale-Bopp Comet">
+                    </div>
+                    <p><span class="label">Hale-Bopp:</span> Discovery 1995, Period ~2,500 years</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KUIPER BELT -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Kuiper Belt <span class="subtitle">Beyond Neptune</span></h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card glass-card">
+                    <div class="planet-img">
+                        <img src="https://static.vecteezy.com/system/resources/thumbnails/065/984/881/small_2x/pluto-planet-space-isolated-at-the-transparent-background-png.png" alt="Pluto">
+                    </div>
+                    <p><span class="label">Pluto:</span> Diameter 2,377 km, Discovery: 1930</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card glass-card">
+                    <div class="planet-img">
+                        <img src="https://png.pngtree.com/png-vector/20231016/ourmid/pngtree-3d-rendering-planet-eris-solar-system-universe-png-image_10198278.png" alt="Eris">
+                    </div>
+                    <p><span class="label">Eris:</span> Diameter 2,326 km, Discovery: 2005</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card glass-card">
+                    <div class="planet-img">
+                        <img src="https://frostydrew.org/images/ceres.png" alt="Ceres Dwarf">
+                    </div>
+                    <p><span class="label">Ceres:</span> Diameter 940 km, Discovery: 1801</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FUN FACTS -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Fun Facts <span class="subtitle">Extremes & Records</span></h2>
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="card glass-card text-center py-4">
+                    <h4 class="text-white">Hottest</h4>
+                    <p class="mt-2 text-info">Venus (~465°C)</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card glass-card text-center py-4">
+                    <h4 class="text-white">Coldest</h4>
+                    <p class="mt-2 text-info">Neptune (~-214°C)</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card glass-card text-center py-4">
+                    <h4 class="text-white">Largest</h4>
+                    <p class="mt-2 text-info">Jupiter</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card glass-card text-center py-4">
+                    <h4 class="text-white">Fastest Winds</h4>
+                    <p class="mt-2 text-info">Neptune (~2,100 km/h)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER START ===== -->
+<footer class="astro-footer">
+  <div class="container">
+    <div class="row gy-5">
+
+      <!-- BRAND -->
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <img src="https://cdn-icons-png.flaticon.com/512/3212/3212567.png" alt="Logo">
+          <h3>ASTRO <span>ODYSSEY</span></h3>
+        </div>
+        <p class="footer-text">
+          Exploring the universe using real NASA data, 3D visuals and interactive cosmic tools.
+        </p>
+
+        <!-- SOCIAL ICONS -->
+        <div class="footer-social">
+          <a href="https://www.facebook.com/NASA" target="_blank" title="NASA Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/nasa/" target="_blank" title="NASA Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://twitter.com/NASA" target="_blank" title="NASA X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.youtube.com/nasa" target="_blank" title="NASA YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://www.linkedin.com/company/nasa/" target="_blank" title="NASA LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- LINKS -->
+      <div class="col-lg-2 col-6">
+        <h5 class="footer-title">Explore</h5>
+        <a href="index.html">Home</a>
+        <a href="planet.html">Planets</a>
+        <a href="comet.html">Comets</a>
+        <a href="bigbang.html">Big Bang</a>
+        <a href="Discoveries.html">Discoveries</a>
+        <a href="constellation.html">Constellation</a>
+      </div>
+
+      <!-- COMMUNITY -->
+      <div class="col-lg-3 col-6">
+        <h5 class="footer-title">Community</h5>
+        <a href="https://www.nasa.gov" target="_blank">NASA</a>
+        <a href="https://www.esa.int" target="_blank">ESA</a>
+      </div>
+
+      <!-- GOOGLE SEARCH -->
+      <div class="col-lg-3">
+        <h5 class="footer-title">Search the Cosmos</h5>
+        <form action="https://www.google.com/search" method="get" target="_blank" class="footer-search">
+          <input type="text" name="q" placeholder="Search on Google...">
+          <button type="submit">Search</button>
+        </form>
+        <p class="footer-small">
+          Powered by Google Search
+        </p>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      © 2025 Astronomy Universe PRO • Designed for Space Lovers 
+    </div>
+  </div>
+</footer>
+<!-- ===== FOOTER END ===== -->
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

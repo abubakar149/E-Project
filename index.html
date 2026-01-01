@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astronomy Universe PRO | Explore Space</title>
+<!-- BOOTSTRAP 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- BOOTSTRAP ICONS CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<!-- THREE.JS -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<style>
+/* ================= CUSTOM THEME STYLES ================= */
+:root {
+    --neon-blue: #00cfff;
+    --dark-bg: #050714;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background-color: #000; 
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+h1, h2, h3, h4, .navbar-brand {
+    font-family: 'Orbitron', sans-serif;
+}
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 5px; }
+
+/* ================= STAR ANIMATION ================= */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    background-repeat: repeat;
+    animation: starsAnimation 150s linear infinite; 
+    opacity: 0.8; 
+    z-index: -1;
+    pointer-events: none;
+}
+@keyframes starsAnimation {
+    from { background-position: 0 0; }
+    to { background-position: 10000px 5000px; }
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background: rgba(5, 7, 20, 0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 207, 255, 0.2);
+    padding: 15px 0;
+}
+.navbar-brand img { height: 40px; margin-right: 10px; }
+.nav-link {
+    color: #ccc !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--neon-blue) !important;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* HAMBURGER MENU (3 LINES) FIX - WHITE COLOR */
+.navbar-toggler {
+    border: 2px solid rgba(255, 255, 255, 0.5) !important; 
+    outline: none;
+    box-shadow: none !important;
+}
+.navbar-toggler-icon {
+    filter: invert(1); /* Makes the 3 lines WHITE */
+}
+
+/* SECTIONS COMMON */
+section {
+    padding: 80px 0;
+    position: relative;
+}
+.section-title {
+    color: var(--neon-blue);
+    margin-bottom: 50px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(0,0,0,0.5)),
+                url("https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg") center/cover;
+    padding-top: 80px;
+}
+.hero-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 207, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 40px;
+}
+
+/* BUTTONS */
+.btn-neon {
+    background: var(--neon-blue);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    transition: 0.3s;
+    text-transform: uppercase;
+    font-family: 'Orbitron', sans-serif;
+}
+.btn-neon:hover {
+    background: #fff;
+    box-shadow: 0 0 20px var(--neon-blue);
+    transform: scale(1.05);
+}
+
+/* CARDS (FIXED BORDERS) */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    /* Border visible on all 4 sides */
+    border: 1px solid rgba(0, 207, 255, 0.4) !important; 
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    transition: 0.4s;
+    height: 100%;
+    /* Ensure shadow helps visibility */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.glass-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(0, 207, 255, 0.2);
+    border-color: var(--neon-blue) !important;
+}
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(0, 207, 255, 0.2);
+}
+
+/* PLANET MINI CARDS (NEW STYLE) */
+.planet-mini-card {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px;
+    transition: 0.3s;
+    height: 100%;
+}
+.planet-mini-card:hover {
+    border-color: var(--neon-blue);
+    transform: scale(1.05);
+}
+.planet-mini-img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+}
+
+/* 3D EARTH CONTAINER */
+#space3d {
+    width: 100%;
+    height: 500px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000; 
+    box-shadow: 0 0 30px rgba(0, 207, 255, 0.1);
+    border: 1px solid rgba(0, 207, 255, 0.3);
+}
+
+/* FORMS */
+.form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    margin-bottom: 15px;
+}
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--neon-blue);
+    color: white;
+    box-shadow: 0 0 10px rgba(0, 207, 255, 0.3);
+}
+.form-control::placeholder { color: #aaa; }
+
+/* ===== FOOTER STYLES ===== */
+.astro-footer {
+  background: #02030a;
+  border-top: 1px solid rgba(0,207,255,0.3);
+  padding: 70px 0 20px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.footer-brand img {
+  height: 45px;
+  filter: invert(1) drop-shadow(0 0 6px #00cfff);
+}
+.footer-brand h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+  margin: 0;
+}
+.footer-brand span {
+  color: var(--neon-blue);
+}
+.footer-text {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* SOCIAL ICONS */
+.footer-social {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+.footer-social a {
+  color: var(--neon-blue);
+  font-size: 24px;
+  transition: 0.3s;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-block;
+}
+.footer-social a:hover {
+  color: #fff;
+  transform: translateY(-3px);
+  text-shadow: 0 0 15px var(--neon-blue);
+}
+
+/* LINKS */
+.footer-title {
+  color: var(--neon-blue);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+.astro-footer a {
+  display: block;
+  color: #888;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: 0.3s;
+}
+.astro-footer a:not(.footer-social a):hover {
+  color: var(--neon-blue);
+  padding-left: 5px;
+}
+
+/* SEARCH */
+.footer-search {
+  display: flex;
+  gap: 8px;
+}
+.footer-search input {
+  flex: 1;
+  padding: 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  border-radius: 8px;
+}
+.footer-search input::placeholder {
+  color: #aaa;
+}
+.footer-search button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--neon-blue);
+  color: #000;
+  font-weight: bold;
+}
+.footer-small {
+  color: #777;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #777;
+  font-size: 14px;
+}
+
+/* ================= MOBILE RESPONSIVE FIXES (CENTERING) ================= */
+@media (max-width: 991px) {
+    /* 1. Navbar Center */
+    .navbar-collapse {
+        text-align: center;
+        background: rgba(0,0,0,0.95);
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 10px;
+        border: 1px solid rgba(0, 207, 255, 0.2);
+    }
+    .nav-item { margin-bottom: 10px; }
+    .ms-lg-3 { margin-left: 0 !important; margin-top: 15px; }
+    .btn-neon { width: 100%; display: block; }
+
+    /* 2. Text Alignment Center */
+    body { text-align: center; }
+    .hero { text-align: center; justify-content: center; }
+    .hero-card { margin: 0 auto; }
+    
+    /* 3. Cards & Sections Center */
+    .section-title { text-align: center; }
+    .card-body { text-align: center; }
+    .planet-mini-card { margin-bottom: 20px; }
+    
+    /* 4. Footer Center */
+    .footer-brand { justify-content: center; }
+    .footer-social { justify-content: center; }
+    .footer-search { justify-content: center; }
+    .astro-footer a { display: inline-block; margin: 0 10px; } /* Stack links nicely */
+    .footer-title { margin-top: 30px; }
+    
+    /* 5. Image & Interactive Center */
+    #space3d { margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND STARS ANIMATION -->
+<div class="stars"></div>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="https://cdn-icons-png.flaticon.com/512/3212/3212567.png" style="filter: invert(1) drop-shadow(0 0 5px #00cfff);" alt="Logo">
+        <span>ASTRO <span style="color:var(--neon-blue)">ODYSSEY</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="planet.html">Planets</a></li>
+        <li class="nav-item"><a class="nav-link" href="comet.html">Comets</a></li>
+        <li class="nav-item"><a class="nav-link" href="bigbang.html">Big Bang</a></li>
+        <li class="nav-item"><a class="nav-link" href="constellation.html">Constellation</a></li>
+        <li class="nav-item"><a class="nav-link" href="Discoveries.html">Discoveries</a></li>
+        <li class="nav-item ms-lg-3"><a href="#login" class="btn btn-neon">REGISTATION</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="hero-card">
+                    <h1 class="display-4 fw-bold text-white mb-3">Explore The <span style="color:var(--neon-blue);">Infinite Cosmos</span></h1>
+                    <p class="lead text-light mb-4">
+                        Dive into planets, stars, galaxies and mysteries of the universe. 
+                        Powered by real NASA data.
+                    </p>
+                    <a href="#planets3d" class="btn btn-neon">Start Exploration</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3D EARTH SECTION -->
+<section id="planets3d">
+    <div class="container">
+        <h2 class="section-title">3D Interactive Experience</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div id="space3d"></div>
+                <p class="text-center mt-3 text-secondary">
+                    <small>Observe the Moon orbiting the Earth • Cloud layers active</small>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HIGHLIGHTS SECTION (FIXED BORDERS) -->
+<section id="topics">
+    <div class="container">
+        <h2 class="section-title">Universe Highlights</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card glass-card">
+                    <img src="https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg" class="card-img-top" alt="Planets">
+                    <div class="card-body">
+                        <h3 class="h4" style="color:var(--neon-blue)">Planets</h3>
+                        <p class="card-text text-light">Explore the solar system and exotic exoplanets.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card glass-card">
+                    <img src="https://images-assets.nasa.gov/image/PIA17011/PIA17011~orig.jpg" class="card-img-top" alt="Stars">
+                    <div class="card-body">
+                        <h3 class="h4" style="color:var(--neon-blue)">Stars</h3>
+                        <p class="card-text text-light">The birth, life, and death of cosmic engines.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card glass-card">
+                    <img src="https://images-assets.nasa.gov/image/PIA16884/PIA16884~orig.jpg" class="card-img-top" alt="Galaxies">
+                    <div class="card-body">
+                        <h3 class="h4" style="color:var(--neon-blue)">Galaxies</h3>
+                        <p class="card-text text-light">Massive clusters holding billions of stars.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEW SECTION: SOLAR SYSTEM TOUR (PLANETS PREVIEW) -->
+<section id="solar-tour">
+    <div class="container">
+        <h2 class="section-title">Solar System Tour</h2>
+        <div class="row g-4 justify-content-center">
+            
+            <!-- Mercury -->
+            <div class="col-md-3 col-6">
+                <div class="planet-mini-card">
+                    <img src="https://solarsystem.nasa.gov/system/feature_items/images/18_mercury_new.png" alt="Mercury" class="planet-mini-img">
+                    <h4 style="color:var(--neon-blue)">Mercury</h4>
+                    <p class="small text-secondary">Smallest planet, closest to the Sun.</p>
+                </div>
+            </div>
+
+            <!-- Venus -->
+            <div class="col-md-3 col-6">
+                <div class="planet-mini-card">
+                    <img src="https://solarsystem.nasa.gov/system/feature_items/images/27_venus_jg.png" alt="Venus" class="planet-mini-img">
+                    <h4 style="color:var(--neon-blue)">Venus</h4>
+                    <p class="small text-secondary">Hottest planet with thick clouds.</p>
+                </div>
+            </div>
+
+            <!-- Earth -->
+            <div class="col-md-3 col-6">
+                <div class="planet-mini-card">
+                    <img src="https://solarsystem.nasa.gov/system/feature_items/images/17_earth.png" alt="Earth" class="planet-mini-img">
+                    <h4 style="color:var(--neon-blue)">Earth</h4>
+                    <p class="small text-secondary">Our home, teeming with life.</p>
+                </div>
+            </div>
+
+            <!-- Mars -->
+            <div class="col-md-3 col-6">
+                <div class="planet-mini-card">
+                    <img src="https://solarsystem.nasa.gov/system/feature_items/images/19_mars.png" alt="Mars" class="planet-mini-img">
+                    <h4 style="color:var(--neon-blue)">Mars</h4>
+                    <p class="small text-secondary">The Red Planet, future destination.</p>
+                </div>
+            </div>
+
+            <!-- Jupiter -->
+            <div class="col-md-3 col-6">
+                <div class="planet-mini-card">
+                    <img src="https://solarsystem.nasa.gov/system/feature_items/images/16_jupiter_new.png" alt="Jupiter" class="planet-mini-img">
+                    <h4 style="color:var(--neon-blue)">Jupiter</h4>
+                    <p class="small text-secondary">Largest gas giant with great storms.</p>
+                </div>
+            </div>
+
+            <!-- Saturn -->
+            <div class="col-md-3 col-6">
+                <div class="planet-mini-card">
+                    <img src="https://solarsystem.nasa.gov/system/feature_items/images/28_saturn.png" alt="Saturn" class="planet-mini-img">
+                    <h4 style="color:var(--neon-blue)">Saturn</h4>
+                    <p class="small text-secondary">Famous for its spectacular rings.</p>
+                </div>
+            </div>
+
+            <!-- Uranus -->
+            <div class="col-md-3 col-6">
+                <div class="planet-mini-card">
+                    <img src="https://solarsystem.nasa.gov/system/feature_items/images/29_uranus.png" alt="Uranus" class="planet-mini-img">
+                    <h4 style="color:var(--neon-blue)">Uranus</h4>
+                    <p class="small text-secondary">The tilted, icy blue giant.</p>
+                </div>
+            </div>
+
+            <!-- Neptune -->
+            <div class="col-md-3 col-6">
+                <div class="planet-mini-card">
+                    <img src="https://solarsystem.nasa.gov/system/feature_items/images/30_neptune.png" alt="Neptune" class="planet-mini-img">
+                    <h4 style="color:var(--neon-blue)">Neptune</h4>
+                    <p class="small text-secondary">Windswept and distant blue world.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- APOD SECTION -->
+<section id="apod">
+    <div class="container">
+        <h2 class="section-title">NASA Picture of the Day</h2>
+        <div class="card glass-card p-4">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img id="apod-img" src="" alt="APOD" class="img-fluid rounded shadow-lg w-100">
+                </div>
+                <div class="col-lg-6">
+                    <h3 id="apod-title" class="mb-3 text-info">Loading...</h3>
+                    <p id="apod-desc" class="text-light">Fetching latest data from NASA...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKY MAP -->
+<section id="skymap">
+    <div class="container">
+        <h2 class="section-title"> Interactive Sky Map</h2>
+        <p class="text-center text-secondary mb-4">Real-time view of constellations and celestial bodies.</p>
+        <div class="ratio ratio-16x9 border border-info rounded-4 overflow-hidden shadow">
+            <iframe src="https://virtualsky.lco.global/embed/index.html?longitude=0&latitude=0&constellations=true&live=true" 
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- QUIZ SECTION -->
+<section id="quiz">
+    <div class="container">
+        <h2 class="section-title">Astronomy Quiz</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card glass-card p-5">
+                    <h3 id="q" class="mb-4">Question loading...</h3>
+                    <div id="quiz-options" class="d-grid gap-3">
+                        <button class="btn btn-outline-light" onclick="answer(0)">Option A</button>
+                        <button class="btn btn-outline-light" onclick="answer(1)">Option B</button>
+                        <button class="btn btn-outline-light" onclick="answer(2)">Option C</button>
+                        <button class="btn btn-outline-light" onclick="answer(3)">Option D</button>
+                    </div>
+                    <div id="score" class="mt-4 fs-4 text-info fw-bold"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LOGIN SECTION -->
+<section id="login">
+    <div class="container">
+        <h2 class="section-title">Access Cosmic Portal</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card glass-card p-4">
+                    <div class="mb-3">
+                        <input id="email" type="email" class="form-control" placeholder="Email Address">
+                    </div>
+                    <div class="mb-3">
+                        <input id="password" type="password" class="form-control" placeholder="Password">
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button onclick="login()" class="btn btn-neon flex-grow-1">Login</button>
+                        <button onclick="register()" class="btn btn-outline-light flex-grow-1">Register</button>
+                    </div>
+                    <p id="msg" class="mt-3 text-info text-center small"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER START ===== -->
+<footer class="astro-footer">
+  <div class="container">
+    <div class="row gy-5">
+
+      <!-- BRAND -->
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <img src="https://cdn-icons-png.flaticon.com/512/3212/3212567.png" alt="Logo">
+          <h3>ASTRO <span>ODYSSEY</span></h3>
+        </div>
+        <p class="footer-text">
+          Exploring the universe using real NASA data, 3D visuals and interactive cosmic tools.
+        </p>
+
+        <!-- SOCIAL ICONS -->
+        <div class="footer-social">
+          <a href="https://www.facebook.com/NASA" target="_blank" title="NASA Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/nasa/" target="_blank" title="NASA Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://twitter.com/NASA" target="_blank" title="NASA X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.youtube.com/nasa" target="_blank" title="NASA YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://www.linkedin.com/company/nasa/" target="_blank" title="NASA LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- LINKS -->
+      <div class="col-lg-2 col-6">
+        <h5 class="footer-title">Explore</h5>
+        <a href="index.html">Home</a>
+        <a href="planet.html">Planets</a>
+        <a href="comet.html">Comets</a>
+        <a href="bigbang.html">Big Bang</a>
+        <a href="Discoveries.html">Discoveries</a>
+        <a href="constellation.html">Constellation</a>
+      </div>
+
+      <!-- COMMUNITY -->
+      <div class="col-lg-3 col-6">
+        <h5 class="footer-title">Community</h5>
+        <a href="#quiz">Daily Quiz</a>
+        <a href="#login">Join Club</a>
+        <a href="#skymap">Sky Map</a>
+        <a href="https://www.nasa.gov" target="_blank">NASA</a>
+        <a href="https://www.esa.int" target="_blank">ESA</a>
+      </div>
+
+      <!-- GOOGLE SEARCH -->
+      <div class="col-lg-3">
+        <h5 class="footer-title">Search the Cosmos</h5>
+        <form action="https://www.google.com/search" method="get" target="_blank" class="footer-search">
+          <input type="text" name="q" placeholder="Search on Google...">
+          <button type="submit">Search</button>
+        </form>
+        <p class="footer-small">
+          Powered by Google Search
+        </p>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      © 2025 Astronomy Universe PRO • Designed for Space Lovers 
+    </div>
+  </div>
+</footer>
+<!-- ===== FOOTER END ===== -->
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* NASA APOD API FETCH */
+fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY")
+.then(res => res.json())
+.then(data => {
+    document.getElementById("apod-title").innerText = data.title;
+    document.getElementById("apod-img").src = data.url;
+    document.getElementById("apod-desc").innerText = data.explanation;
+}).catch(err => {
+    document.getElementById("apod-title").innerText = "Cosmic View Unavailable";
+    document.getElementById("apod-desc").innerText = "Could not fetch data from NASA.";
+});
+
+/* =========================================
+   UPDATED 3D ANIMATION (EARTH + CLOUDS + MOON)
+   ========================================= */
+const container = document.getElementById('space3d');
+const scene = new THREE.Scene();
+
+// Camera moved back to see the Moon orbit
+const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+camera.position.z = 7; 
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+container.appendChild(renderer.domElement);
+
+// LIGHTING (To create Day/Night Cycle)
+const ambientLight = new THREE.AmbientLight(0x404040, 0.5); // Soft white light
+scene.add(ambientLight);
+
+const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
+sunLight.position.set(5, 3, 5); // Sun position
+scene.add(sunLight);
+
+// 1. EARTH SPHERE
+const earthGeo = new THREE.SphereGeometry(2, 64, 64);
+const earthTex = new THREE.TextureLoader().load('https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg');
+const earthMat = new THREE.MeshPhongMaterial({ 
+    map: earthTex,
+    specular: 0x222222,
+    shininess: 10
+});
+const earth = new THREE.Mesh(earthGeo, earthMat);
+scene.add(earth);
+
+// 2. CLOUD LAYER
+const cloudGeo = new THREE.SphereGeometry(2.05, 64, 64);
+const cloudTex = new THREE.TextureLoader().load('https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_clouds_1024.png');
+const cloudMat = new THREE.MeshPhongMaterial({ 
+    map: cloudTex, 
+    transparent: true, 
+    opacity: 0.8,
+    side: THREE.DoubleSide
+});
+const clouds = new THREE.Mesh(cloudGeo, cloudMat);
+scene.add(clouds);
+
+// 3. THE MOON
+const moonGeo = new THREE.SphereGeometry(0.5, 32, 32);
+const moonTex = new THREE.TextureLoader().load('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/1024px-FullMoon2010.jpg');
+const moonMat = new THREE.MeshPhongMaterial({ map: moonTex });
+const moon = new THREE.Mesh(moonGeo, moonMat);
+scene.add(moon);
+
+// Variables for animation
+let moonAngle = 0;
+
+// Handle Resize
+window.addEventListener('resize', () => {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    renderer.setSize(width, height);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+});
+
+function animate() {
+    requestAnimationFrame(animate);
+
+    // Rotate Earth
+    earth.rotation.y += 0.002;
+
+    // Rotate Clouds
+    clouds.rotation.y += 0.0025;
+    clouds.rotation.x += 0.0005;
+
+    // Orbit Moon
+    moonAngle += 0.005; // Speed of orbit
+    moon.position.x = 4.5 * Math.cos(moonAngle); // Radius X
+    moon.position.z = 4.5 * Math.sin(moonAngle); // Radius Z
+    moon.rotation.y += 0.01; // Moon spin
+
+    renderer.render(scene, camera);
+}
+animate();
+
+/* QUIZ SYSTEM */
+const quizData = [
+    {q: "Which is the largest planet?", a: ["Earth", "Mars", "Jupiter", "Venus"], c: 2},
+    {q: "The Sun is a...", a: ["Planet", "Star", "Galaxy", "Nebula"], c: 1},
+    {q: "Red Planet is the nickname of?", a: ["Venus", "Mars", "Saturn", "Jupiter"], c: 1}
+];
+let currentI = 0, score = 0;
+
+function loadQ() {
+    document.getElementById("q").innerText = quizData[currentI].q;
+    const btns = document.querySelectorAll("#quiz-options button");
+    quizData[currentI].a.forEach((opt, idx) => {
+        btns[idx].innerText = opt;
+    });
+}
+
+function answer(x) {
+    if(x == quizData[currentI].c) score++;
+    currentI++;
+    if(currentI < quizData.length) loadQ();
+    else {
+        document.getElementById("quiz-options").style.display = "none";
+        document.getElementById("q").innerText = "Quiz Finished!";
+        document.getElementById("score").innerText = "Your Score: " + score + " / " + quizData.length;
+    }
+}
+loadQ();
+
+/* LOGIN/REGISTER */
+function register() {
+    const email = document.getElementById("email").value;
+    if(email) {
+        localStorage.setItem("user", email);
+        document.getElementById("msg").innerText = "Registered Successfully!";
+        document.getElementById("msg").className = "mt-3 text-success text-center small";
+    }
+}
+function login() {
+    const email = document.getElementById("email").value;
+    if(localStorage.getItem("user") == email && email != "") {
+        document.getElementById("msg").innerText = "Login Success! Welcome.";
+        document.getElementById("msg").className = "mt-3 text-success text-center small";
+    } else {
+        document.getElementById("msg").innerText = "User not found!";
+        document.getElementById("msg").className = "mt-3 text-danger text-center small";
+    }
+}
+</script>
+
+</body>
+</html>
